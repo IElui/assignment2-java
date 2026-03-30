@@ -11,20 +11,21 @@ public class CashierSystem {
         LocalDate purchaseDate = LocalDate.of(2026, 3, 3);
         boolean isPremiumMember = true;
 
-        List<Products> customer1 = new ArrayList<>();
-        customer1.add(new Beverage("Cola", 8.0, 1, purchaseDate, LocalDate.of(2026, 3, 23)));
-        customer1.add(new Book("The Little Prince", 100.0, 1, purchaseDate));
-        customer1.add(new Clothes("Sock", 30.0, 1, false, purchaseDate));
-        customer1.add(new Milk("Milk", 24.0, 1,
+        //customer 1
+        Customer<Products> customer1 = new Customer<>("001", isPremiumMember);
+        customer1.addItem(new Beverage("Cola", 8.0, 1, purchaseDate, LocalDate.of(2026, 3, 23)));
+        customer1.addItem(new Book("The Little Prince", 100.0, 1, purchaseDate));
+        customer1.addItem(new Clothes("Sock", 30.0, 1, false, purchaseDate));
+        customer1.addItem(new Milk("Milk", 24.0, 1,
                 LocalDate.of(2026, 3, 1), LocalDate.of(2026, 3, 8), purchaseDate));
-        customer1.add(new PackagedFood("Potato Chip", 12.0, 1, purchaseDate, LocalDate.of(2026, 3, 1))); // expired
+        customer1.addItem(new PackagedFood("Potato Chip", 12.0, 1, purchaseDate, LocalDate.of(2026, 3, 1))); // expired
 
         //Expected Output (S1):
 
         //Then, the system should calculate and display the total amount after applying all relevant discounts.
         //"The total payment amount is: ??? HKD"
 
-        List<Products> validItems = cashierSystem.filterExpiredProducts(customer1, purchaseDate);
+        List<Products> validItems = cashierSystem.filterExpiredProducts(customer1.getOrderItems(), purchaseDate);
 
         double totalAmount = cashierSystem.calculateTotalAmount(validItems, isPremiumMember);
         System.out.printf("The total payment amount is: %.2f HKD%n", totalAmount);

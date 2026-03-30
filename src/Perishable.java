@@ -55,3 +55,15 @@ class Vegetable extends Perishable {
         super(name, price, quantity, productionDate, expirationDate, checkoutDate);
     }
 }
+
+// The new item in Assigment 2 "Egg Tart"
+// Shelf life: 0.5 day  (no actual expiry logic required in this assignment)
+// Price: 10 HKD
+// Non-refundable
+
+class EggTart extends Perishable {
+    public EggTart(String name, double price, int quantity,
+                    LocalDate productionDate, LocalDate expirationDate, LocalDate checkoutDate) {
+        super(name, 10.0, quantity, productionDate, expirationDate, checkoutDate);
+    }
+}
